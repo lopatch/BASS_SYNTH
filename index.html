@@ -134,7 +134,7 @@ function rd(host,k,items,def,fn){const g=document.createElement('div');g.classNa
   x.onclick=()=>{P[k]=v;[...g.children].forEach(y=>y.setAttribute('aria-pressed',y==x));if(A)fn(v)};g.append(x)});host.append(g)}
 function tb(host,k,t,def,fn){const x=document.createElement('button');x.textContent=t;x.dataset.k=k;P[k]=def;FN[k]=fn;x.setAttribute('aria-pressed',def=='1');
  x.onclick=()=>{const v=x.getAttribute('aria-pressed')!='true';x.setAttribute('aria-pressed',v);P[k]=v?'1':'0';if(A)fn(P[k])};host.append(x)}
-const COL={det:[0,'#008040'],det2:[0,'#008040'],drive:['#531b93','#ebebeb'],cut:['#fc6454','#e8e8e8'],res:['#fc9000','#008040'],lcut:['#0094fc','#e8e8e8'],etime:[0,'#0080fc'],lrate:['#009050','#e8e8e8'],vol:['#d838fc','#e8e8e8'],dtime:['#531b93','#ebebeb'],dfb:[0,'#8000fc'],dmix:[0,'#8000fc']};
+const COL={det:[0,'#008040'],det2:[0,'#008040'],drive:['#531b93','#ebebeb'],cut:['#fc6454','#e8e8e8'],res:['#fc9000','#008040'],lcut:['#0094fc','#e8e8e8'],etime:['#009050','#e8e8e8'],lrate:['#009050','#e8e8e8'],vol:['#d838fc','#e8e8e8'],dtime:[0,'#8000fc'],dfb:[0,'#8000fc'],dmix:[0,'#8000fc']};
 const WV=[['sawtooth',IC.sawtooth,'saw'],['triangle',IC.triangle,'tri'],['square',IC.square,'sq']];
 // ---------- 2 VCO (valeurs d'usine du patch) ----------
 [['VCO1','wave','det',.01,'o1'],['VCO2','wave2','det2',.17,'o2']].forEach(([id,w,d,dv,o])=>{const h=mod(id);
