@@ -203,14 +203,15 @@ function bpm(){return Math.round(P.tempo*120+40)}
  const bp=document.createElement('div');bp.id='bpm';h.after(bp);
  const sh=()=>bp.textContent=bpm()+'_BPM';E.tempo.addEventListener('input',sh);sh()}
 // ---------- PRESET : sauvegarde dans le navigateur + code à copier/coller (sert aussi à créer les presets officiels) ----------
-{const PK=['wave','det','wave2','det2','cut','res','lcut','emode','etime','drive','vol','dtime','dfb','dmix','mvol','tempo','sc','kick'],LK=['len','rep','seq'];
+{const PK=['wave','det','wave2','det2','cut','res','lcut','emode','etime','drive','vol','dtime','dfb','dmix','mvol','tempo','sc'],LK=['len','rep','seq'];
  const OFFICIAL=[]; // presets officiels : {n:'nom',c:'BS1-...'} (codes obtenus avec le bouton « code »)
- const WV3=['sawtooth','triangle','square'],OKS={wave:WV3,wave2:WV3,emode:['0','1'],kick:['0','1'],rep:['0','1'],len:['1','2','4','8','12','16']};
+ const WV3=['sawtooth','triangle','square'],OKS={wave:WV3,wave2:WV3,emode:['0','1'],rep:['0','1'],len:['1','2','4','8','12','16']};
  const SCALES=[...$('scl').options].map(o=>o.value);
  const val=k=>k=='seq'?seq:P[k];
  const enc=()=>'BS1-'+btoa(JSON.stringify(PK.map(val)));
  const lire=(c,pf,K)=>{try{c=String(c).trim();if(c.slice(0,4)!=pf)return null;const a=JSON.parse(atob(c.slice(4)));if(!Array.isArray(a))return null;
-  if(pf=='BS1-'&&a.length==PK.length+LK.length)a.splice(PK.length); // ancien code avec séquence : on ne garde que le son
+  if(pf=='BS1-'&&a.length==PK.length+1+LK.length)a.splice(PK.length+1); // ancien code avec séquence : on ne garde que le son
+  if(pf=='BS1-'&&a.length==PK.length+1)a.pop(); // ancien code avec kick : on l'ignore
   if(a.length!=K.length)return null;const o={};
   for(let i=0;i<K.length;i++){const k=K[i],v=a[i];
    if(k=='seq'){if(!Array.isArray(v)||v.length!=16||!v.every(x=>Number.isInteger(x)&&x>=0&&x<=15))return null}else if(k=='sc'){if(!SCALES.includes(v))return null}else if(OKS[k]){if(!OKS[k].includes(String(v)))return null}else if(typeof v!='number'||!isFinite(v))return null;
@@ -234,7 +235,7 @@ function bpm(){return Math.round(P.tempo*120+40)}
  const EMPTY='BL1-'+btoa(JSON.stringify(['16',P.rep,Array(16).fill(0)]));
  const applyL=o=>{pose(LK,o);last=0};
  // anciens presets : leurs séquences sont recopiées une fois dans LOOP SAVE
- const ancien=a=>a.length==PK.length+3&&a[PK.length+2].some(x=>x)?'BL1-'+btoa(JSON.stringify(a.slice(-3))):null;
+ const ancien=a=>a.length==PK.length+4&&a[PK.length+3].some(x=>x)?'BL1-'+btoa(JSON.stringify(a.slice(-3))):null;
  const dlg=document.createElement('div');dlg.id='dlg';dlg.hidden=true;dlg.innerHTML='<div class="box"><input id="pn" maxlength="24" autocomplete="off"><textarea id="pt" spellcheck="false"></textarea><div class="dr"></div><div id="pm"></div></div>';document.body.append(dlg);
  const shut=()=>dlg.hidden=true;
  dlg.onclick=e=>{if(e.target==dlg)shut()};dlg.onkeydown=e=>{if(e.key=='Escape')shut()};
