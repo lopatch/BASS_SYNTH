@@ -301,6 +301,7 @@ function filtre(sr){
 //*/
 
 // ---------- enveloppe et calcul du cutoff, puis filtre actif ----------
+// entrées : audio, LFO (0-1), résonance (0-4), cutoff (0-1), dosage LFO (0-1)
 function vcf(sp){let v_env=0,cmd=0,seg=[],f=null;
  sp.onaudioprocess=e=>{const I=e.inputBuffer,x=I.getChannelData(0),lf=I.getChannelData(1),q=I.getChannelData(2),cn=I.getChannelData(3),dp=I.getChannelData(4),y=e.outputBuffer.getChannelData(0),ye=e.outputBuffer.getChannelData(1);
   if(!f)f=filtre(e.inputBuffer.sampleRate);
